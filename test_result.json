@@ -1,0 +1,12 @@
+﻿{
+  "task_id": "",
+  "check_item": "formula_alignment",
+  "status": "pass",
+  "severity": "none",
+  "error_type": "none",
+  "location": "none",
+  "description": "姝ｆ枃寮曠敤 Equation (1) 涓庡叕寮忓潡缂栧彿 (1) 瀹屽叏鍖归厤锛屼笖鍏紡鍐呭 'E = mc^2' 鏃犵牬鎹熴€?,
+  "suggestion": "鏃犻渶淇敼銆?,
+  "confidence": 0.98,
+  "issues": []
+}

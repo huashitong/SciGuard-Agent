@@ -1,0 +1,770 @@
+app:
+  description: ''
+  icon: 📂
+  icon_background: '#E0F2FE'
+  icon_type: emoji
+  mode: advanced-chat
+  name: SciGuard-Formula-Review
+  use_icon_as_answer_icon: true
+dependencies:
+- current_identifier: null
+  type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: langgenius/deepseek:0.0.17@f7a5c1d222d17ee419b17a80d6e4923838fe93788dc724a3af73fbc6990b3a32
+    version: null
+kind: app
+version: 0.6.0
+workflow:
+  conversation_variables:
+  - description: 'Text to be translated. '
+    id: e520bb9f-da6f-49a3-9da6-a3c74f1d68d6
+    name: text
+    selector:
+    - conversation
+    - text
+    value: ''
+    value_type: string
+  environment_variables: []
+  features:
+    file_upload:
+      allowed_file_extensions:
+      - .JPG
+      - .JPEG
+      - .PNG
+      - .GIF
+      - .WEBP
+      - .SVG
+      allowed_file_types:
+      - image
+      allowed_file_upload_methods:
+      - local_file
+      - remote_url
+      enabled: false
+      fileUploadConfig:
+        attachment_image_file_size_limit: 2
+        audio_file_size_limit: 50
+        batch_count_limit: 5
+        file_size_limit: 15
+        file_upload_limit: 50
+        image_file_batch_limit: 10
+        image_file_size_limit: 10
+        single_chunk_attachment_limit: 10
+        video_file_size_limit: 100
+        workflow_file_upload_limit: 10
+      image:
+        enabled: false
+        number_limits: 3
+        transfer_methods:
+        - local_file
+        - remote_url
+      number_limits: 3
+    opening_statement: ''
+    retriever_resource:
+      enabled: false
+    sensitive_word_avoidance:
+      enabled: false
+    speech_to_text:
+      enabled: false
+    suggested_questions: []
+    suggested_questions_after_answer:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - data:
+        isInLoop: false
+        sourceType: start
+        targetType: code
+      id: 1727234055352-source-1781000786216-target
+      selected: false
+      source: '1727234055352'
+      sourceHandle: source
+      target: '1781000786216'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: llm
+      id: 1781000786216-source-1781001924611-target
+      selected: false
+      source: '1781000786216'
+      sourceHandle: source
+      target: '1781001924611'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInIteration: false
+        isInLoop: false
+        sourceType: llm
+        targetType: code
+      id: 1781001924611--1781003431096-target
+      selected: false
+      source: '1781001924611'
+      sourceHandle: source
+      target: '1781003431096'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    - data:
+        isInLoop: false
+        sourceType: code
+        targetType: answer
+      id: 1781003431096-source-1781003948047-target
+      selected: false
+      source: '1781003431096'
+      sourceHandle: source
+      target: '1781003948047'
+      targetHandle: target
+      type: custom
+      zIndex: 0
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: 开始
+        type: start
+        variables:
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          label: 任务 ID
+          max_length: 128
+          options: []
+          required: true
+          type: text-input
+          variable: task_id
+        - allowed_file_extensions: []
+          allowed_file_types:
+          - image
+          - document
+          allowed_file_upload_methods:
+          - local_file
+          - remote_url
+          hide: false
+          label: 论文标题
+          max_length: 256
+          options: []
+          required: true
+          type: text-input
+          variable: paper_title
+        - default: ''
+          hint: ''
+          label: 论文正文文本
+          max_length: 100000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: paper_text
+        - default: ''
+          hint: ''
+          label: 公式块列表
+          max_length: 1000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: formula_blocks
+        - default: ''
+          hint: ''
+          label: 正文公式引用列表
+          max_length: 100000000
+          options: []
+          placeholder: ''
+          required: true
+          type: paragraph
+          variable: citation_mentions
+        - default: English
+          hide: true
+          hint: ''
+          label: 期刊语言
+          max_length: 64
+          options: []
+          placeholder: ''
+          required: false
+          type: text-input
+          variable: journal_language
+      height: 237
+      id: '1727234055352'
+      position:
+        x: 0
+        y: 0
+      positionAbsolute:
+        x: 0
+        y: 0
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 120
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":16,"mode":"normal","style":"","text":"1.task_id","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 用来让
+          Dify 的输出结果和 Python 后端任务对应起来","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":16,"textStyle":""},{"children":[{"detail":0,"format":16,"mode":"normal","style":"","text":"3.paper_text","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 是
+          MinerU 解析后的论文正文内容输出给 LLM 判断","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":16,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 245
+      height: 120
+      id: '1729515962341'
+      position:
+        x: -7.6046990671706
+        y: -174.1019098194084
+      positionAbsolute:
+        x: -7.6046990671706
+        y: -174.1019098194084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 245
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 122
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":2,"mode":"normal","style":"","text":"把开始节点传来的杂乱输入，整理成
+          LLM 更容易理解、也更稳定的格式。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":2,"textStyle":""},{"children":[],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":2,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 241
+      height: 122
+      id: '1729515964743'
+      position:
+        x: 342
+        y: -174.1019098194084
+      positionAbsolute:
+        x: 342
+        y: -174.1019098194084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 241
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 118
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"一些简单问题可以用代码判断，比如：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"引用了 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"(4)","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 但公式列表没有 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"(4)","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"但是一些问题需要语义判断，比如：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"正文说“the
+          following equation”，但没有编号","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"公式编号疑似
+          OCR 错成 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"(l)","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 而不是 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"(1)","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"公式符号缺失不一定能用规则判断","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"上下文里有“Eq.
+          (3)”但实际公式在图注附近","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"所以
+          LLM 在这里做的是：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"规则之外的语义解释和风险归因。","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 118
+      id: '1729515966282'
+      position:
+        x: 673.259374041741
+        y: 307.87907116816973
+      positionAbsolute:
+        x: 673.259374041741
+        y: 307.87907116816973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 119
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"有些输入可能是空","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"有些
+          JSON 字符串可能格式不规范","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":16,"mode":"normal","style":"","text":"formula_blocks","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 可能是数组，也可能是字符串","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":16,"mode":"normal","style":"","text":"citation_mentions","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 可能没传","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"要控制传给
+          LLM 的长度，避免太长","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":5},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"要把公式和引用做初步摘要","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":6}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 119
+      id: '1729515968013'
+      position:
+        x: 334
+        y: 307.87907116816973
+      positionAbsolute:
+        x: 334
+        y: 307.87907116816973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 118
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":2,"mode":"normal","style":"","text":"把
+          LLM 的结构化输出再清洗一遍，确保最终返回字段稳定。","type":"text","version":1}],"direction":"ltr","format":"","indent":0,"type":"paragraph","version":1,"textFormat":2,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"后端后续要直接拿这个结果做：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"前端展示","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"数据库存储","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"PDF
+          批注","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"Dify
+          API 返回解析","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 118
+      id: '1729515969555'
+      position:
+        x: 1026
+        y: -174.1019098194084
+      positionAbsolute:
+        x: 1026
+        y: -174.1019098194084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 118
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"LLM
+          节点是公式审查的核心判断节点。","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"它要基于 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"normalized_formula_input","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 判断：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"正文引用是否指向存在的公式","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"公式编号是否错配","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"是否存在编号断档","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"是否有疑似公式破损","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"是否应该给 ","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"pass
+          / warning / fail","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":5}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 118
+      id: '1729515971253'
+      position:
+        x: 673.259374041741
+        y: -174.1019098194084
+      positionAbsolute:
+        x: 673.259374041741
+        y: -174.1019098194084
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: 'Dify '
+        desc: ''
+        height: 116
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"LLM
+          做完判断后，这个节点检查：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"字段齐不齐","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"类型对不对","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"默认值有没有","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"能不能直接给后端用","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"}],"direction":"ltr","format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 116
+      id: '1729515973219'
+      position:
+        x: 1026
+        y: 307.87907116816973
+      positionAbsolute:
+        x: 1026
+        y: 307.87907116816973
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        code: "import json\nimport re\n\n\ndef safe_json_loads(value, default):\n\
+          \    if value is None:\n        return default\n\n    if isinstance(value,\
+          \ (list, dict)):\n        return value\n\n    if not isinstance(value, str):\n\
+          \        return default\n\n    value = value.strip()\n    if not value:\n\
+          \        return default\n\n    try:\n        return json.loads(value)\n\
+          \    except Exception:\n        return default\n\n\ndef unwrap_items(value):\n\
+          \    if isinstance(value, dict) and \"items\" in value:\n        return\
+          \ value[\"items\"]\n    return value\n\n\ndef extract_formula_refs_from_text(text):\n\
+          \    if not text:\n        return []\n\n    patterns = [\n        r\"(?:Equation|Eq\\\
+          .?|Formula|公式|式)\\s*[\\(\\[]?\\s*(\\d+)\\s*[\\)\\]]?\",\n        r\"[\\\
+          (\\[]\\s*(\\d+)\\s*[\\)\\]]\"\n    ]\n\n    refs = []\n    for pattern in\
+          \ patterns:\n        for match in re.finditer(pattern, text, flags=re.IGNORECASE):\n\
+          \            refs.append({\n                \"mention\": match.group(0),\n\
+          \                \"number\": match.group(1),\n                \"start\"\
+          : match.start(),\n                \"end\": match.end()\n            })\n\
+          \n    return refs\n\n\ndef normalize_formula_blocks(formula_blocks):\n \
+          \   normalized = []\n\n    if not isinstance(formula_blocks, list):\n  \
+          \      formula_blocks = []\n\n    for index, item in enumerate(formula_blocks):\n\
+          \        if not isinstance(item, dict):\n            continue\n\n      \
+          \  formula_id = item.get(\"formula_id\") or item.get(\"id\") or f\"formula_{index\
+          \ + 1}\"\n        formula_text = item.get(\"formula_text\") or item.get(\"\
+          latex\") or item.get(\"text\") or \"\"\n        formula_number = item.get(\"\
+          formula_number\") or item.get(\"number\") or item.get(\"label\") or \"\"\
+          \n        page_no = item.get(\"page_no\") or item.get(\"page\") or None\n\
+          \        bbox = item.get(\"bbox\") or item.get(\"position\") or []\n\n \
+          \       normalized.append({\n            \"formula_id\": formula_id,\n \
+          \           \"formula_text\": formula_text,\n            \"formula_number\"\
+          : formula_number,\n            \"page_no\": page_no,\n            \"bbox\"\
+          : bbox\n        })\n\n    return normalized\n\n\ndef normalize_citation_mentions(citation_mentions):\n\
+          \    normalized = []\n\n    if not isinstance(citation_mentions, list):\n\
+          \        citation_mentions = []\n\n    for index, item in enumerate(citation_mentions):\n\
+          \        if not isinstance(item, dict):\n            continue\n\n      \
+          \  mention = item.get(\"mention\") or item.get(\"text\") or \"\"\n     \
+          \   number = item.get(\"number\") or \"\"\n        page_no = item.get(\"\
+          page_no\") or item.get(\"page\") or None\n        paragraph = item.get(\"\
+          paragraph\") or item.get(\"context\") or \"\"\n\n        normalized.append({\n\
+          \            \"citation_id\": item.get(\"citation_id\") or f\"citation_{index\
+          \ + 1}\",\n            \"mention\": mention,\n            \"number\": number,\n\
+          \            \"page_no\": page_no,\n            \"paragraph\": paragraph\n\
+          \        })\n\n    return normalized\n\n\ndef main(\n    task_id: str,\n\
+          \    paper_title: str,\n    paper_text: str,\n    formula_blocks,\n    citation_mentions,\n\
+          \    journal_language: str\n):\n    parsed_formula_blocks = unwrap_items(safe_json_loads(formula_blocks,\
+          \ []))\n    parsed_citation_mentions = unwrap_items(safe_json_loads(citation_mentions,\
+          \ []))\n\n    normalized_formulas = normalize_formula_blocks(parsed_formula_blocks)\n\
+          \    normalized_citations = normalize_citation_mentions(parsed_citation_mentions)\n\
+          \n    if not normalized_citations:\n        normalized_citations = extract_formula_refs_from_text(paper_text)\n\
+          \n    normalized_payload = {\n        \"task_id\": task_id,\n        \"\
+          paper_title\": paper_title or \"\",\n        \"journal_language\": journal_language\
+          \ or \"English\",\n        \"check_scope\": \"formula_alignment\",\n   \
+          \     \"review_policy\": {\n            \"recall_first\": True,\n      \
+          \      \"uncertain_as_warning\": True,\n            \"do_not_invent_evidence\"\
+          : True\n        },\n        \"paper\": {\n            \"text\": paper_text\
+          \ or \"\"\n        },\n        \"formulas\": normalized_formulas,\n    \
+          \    \"citations\": normalized_citations,\n        \"expected_output_schema\"\
+          : {\n            \"task_id\": \"string\",\n            \"check_item\": \"\
+          formula_alignment\",\n            \"status\": \"pass | notice | warning\
+          \ | fail\",\n            \"severity\": \"none | notice | warning | high_risk\"\
+          ,\n            \"error_type\": \"string\",\n            \"location\": \"\
+          string\",\n            \"description\": \"string\",\n            \"suggestion\"\
+          : \"string\",\n            \"confidence\": \"number\"\n        }\n    }\n\
+          \n    return {\n        \"normalized_payload\": normalized_payload\n   \
+          \ }"
+        code_language: python3
+        desc: 将公式审查工作流的输入变量标准化为统一 JSON，包括论文正文、公式块、正文公式引用、期刊语言与审查策略，供后续 LLM 节点进行公式编号一致性审查。
+        outputs:
+          formula_review_result:
+            children: null
+            type: string
+        selected: false
+        title: Normalize Formula Input
+        type: code
+        variables:
+        - value_selector:
+          - '1727234055352'
+          - task_id
+          value_type: string
+          variable: task_id
+        - value_selector:
+          - '1727234055352'
+          - paper_title
+          value_type: string
+          variable: paper_title
+        - value_selector:
+          - '1727234055352'
+          - paper_text
+          value_type: string
+          variable: paper_text
+        - value_selector:
+          - '1727234055352'
+          - formula_blocks
+          value_type: string
+          variable: formula_blocks
+        - value_selector:
+          - '1727234055352'
+          - citation_mentions
+          value_type: string
+          variable: citation_mentions
+        - value_selector:
+          - '1727234055352'
+          - journal_language
+          value_type: string
+          variable: journal_language
+      height: 142
+      id: '1781000786216'
+      position:
+        x: 342
+        y: 87.16666666666669
+      positionAbsolute:
+        x: 342
+        y: 87.16666666666669
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        author: Dify
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"4.","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"formula_blocks","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 是
+          MinerU 提取的公式结构化结果。","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"5.","type":"text","version":1},{"detail":0,"format":16,"mode":"normal","style":"","text":"citation_mentions","type":"text","version":1},{"detail":0,"format":0,"mode":"normal","style":"","text":" 是后端从正文中提取出来的公式引用表达。","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1781001032354'
+      position:
+        x: -7.6046990671706
+        y: 307.87907116816973
+      positionAbsolute:
+        x: -7.6046990671706
+        y: 307.87907116816973
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        context:
+          enabled: true
+          variable_selector:
+          - '1781000786216'
+          - formula_review_result
+        model:
+          completion_params:
+            temperature: 0.7
+          mode: chat
+          name: deepseek-v4-pro
+          provider: langgenius/deepseek/deepseek
+        prompt_template:
+        - id: fda1309d-6681-4380-8fab-d0b28ce5775b
+          role: system
+          text: "你是 SciGuard-Agent 的公式审查模块。\n\n你必须基于输入内容检查公式编号与正文引用是否一致。\n\n输入字段说明：\n\
+            - paper_text：论文正文文本\n- formula_blocks：公式列表，JSON 字符串\n- citation_mentions：正文中的公式引用列表，JSON\
+            \ 字符串\n\n审查目标：\n1. 检查正文引用的公式编号是否能在公式列表中找到。\n2. 检查公式编号是否存在断档、错配。\n3. 检查公式内容是否疑似缺失、破损。\n\
+            4. 如果信息不足，不要输出 pass，应输出 warning。\n\n你必须严格输出一个 JSON 对象。\n不要输出解释。\n不要输出\
+            \ Markdown。\n不要输出代码块。\n不要输出思考过程。\n不要输出 reasoning_content。\n不要输出除 JSON\
+            \ 以外的任何文本。\n\n输出格式必须严格如下：\n\n{\n  \"formula_review_result\": {\n    \"\
+            check_item\": \"formula_alignment\",\n    \"status\": \"pass 或 warning\
+            \ 或 fail\",\n    \"error_type\": \"错误类型，如果无错误则为 none\",\n    \"location\"\
+            : \"问题位置，如果未知则为 unknown\",\n    \"description\": \"审查说明\",\n    \"confidence\"\
+            : 0.0到1.0之间的数字\n  }\n}"
+        reasoning_format: separated
+        retry_config:
+          max_retries: 3
+          retry_enabled: false
+          retry_interval: 1000
+        selected: false
+        structured_output:
+          schema:
+            properties:
+              formula_review_result:
+                properties:
+                  check_item:
+                    type: string
+                  confidence:
+                    type: number
+                  description:
+                    type: string
+                  error_type:
+                    type: string
+                  location:
+                    type: string
+                  status:
+                    enum:
+                    - pass
+                    - warning
+                    - fail
+                    type: string
+                required:
+                - check_item
+                - status
+                - error_type
+                - location
+                - description
+                - confidence
+                type: object
+            required:
+            - formula_review_result
+            type: object
+        structured_output_enabled: true
+        title: LLM
+        type: llm
+        vision:
+          enabled: false
+      height: 86
+      id: '1781001924611'
+      position:
+        x: 682.4842834334895
+        y: 139.00000000000003
+      positionAbsolute:
+        x: 682.4842834334895
+        y: 139.00000000000003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        code: "import json\n\n\ndef safe_load_json(value):\n    if isinstance(value,\
+          \ dict):\n        return value\n    if isinstance(value, str):\n       \
+          \ try:\n            return json.loads(value)\n        except Exception:\n\
+          \            return {}\n    return {}\n\n\ndef normalize_issue(issue, index):\n\
+          \    if not isinstance(issue, dict):\n        issue = {}\n\n    bbox = issue.get(\"\
+          bbox\", [])\n    if not isinstance(bbox, list):\n        bbox = []\n\n \
+          \   try:\n        page_no = int(issue.get(\"page_no\") or 0)\n    except\
+          \ Exception:\n        page_no = 0\n\n    try:\n        confidence = float(issue.get(\"\
+          confidence\") or 0.0)\n    except Exception:\n        confidence = 0.0\n\
+          \n    return {\n        \"issue_id\": issue.get(\"issue_id\") or f\"formula_issue_{index\
+          \ + 1}\",\n        \"formula_id\": issue.get(\"formula_id\") or \"\",\n\
+          \        \"citation_id\": issue.get(\"citation_id\") or \"\",\n        \"\
+          status\": issue.get(\"status\") or \"warning\",\n        \"severity\": issue.get(\"\
+          severity\") or \"warning\",\n        \"error_type\": issue.get(\"error_type\"\
+          ) or \"unknown\",\n        \"location\": issue.get(\"location\") or \"\"\
+          ,\n        \"page_no\": page_no,\n        \"bbox\": bbox,\n        \"evidence\"\
+          : issue.get(\"evidence\") or \"\",\n        \"description\": issue.get(\"\
+          description\") or \"\",\n        \"suggestion\": issue.get(\"suggestion\"\
+          ) or \"请人工复核该公式引用与实际公式编号是否一致。\",\n        \"confidence\": confidence\n \
+          \   }\n\n\ndef main(llm_result):\n    llm_result = safe_load_json(llm_result)\n\
+          \n    if \"formula_review_result\" in llm_result:\n        llm_result =\
+          \ safe_load_json(llm_result.get(\"formula_review_result\"))\n\n    raw_issues\
+          \ = llm_result.get(\"issues\", [])\n    if not isinstance(raw_issues, list):\n\
+          \        raw_issues = []\n\n    issues = [\n        normalize_issue(issue,\
+          \ index)\n        for index, issue in enumerate(raw_issues)\n    ]\n\n \
+          \   if issues:\n        status = llm_result.get(\"status\") or \"warning\"\
+          \n        severity = llm_result.get(\"severity\") or \"warning\"\n     \
+          \   error_type = llm_result.get(\"error_type\") or issues[0][\"error_type\"\
+          ]\n    else:\n        status = llm_result.get(\"status\") or \"pass\"\n\
+          \        severity = llm_result.get(\"severity\") or \"none\"\n        error_type\
+          \ = llm_result.get(\"error_type\") or \"none\"\n\n    result = {\n     \
+          \   \"task_id\": llm_result.get(\"task_id\") or \"\",\n        \"check_item\"\
+          : llm_result.get(\"check_item\") or \"formula_alignment\",\n        \"status\"\
+          : status,\n        \"severity\": severity,\n        \"error_type\": error_type,\n\
+          \        \"location\": llm_result.get(\"location\") or \"\",\n        \"\
+          description\": llm_result.get(\"description\") or (\n            \"检测到公式审查问题，请人工复核。\"\
+          \ if issues else \"未发现明显公式编号错配、断档或缺失问题。\"\n        ),\n        \"suggestion\"\
+          : llm_result.get(\"suggestion\") or (\n            \"请核对正文公式引用与实际公式编号是否一致。\"\
+          \ if issues else \"无需修改。\"\n        ),\n        \"confidence\": float(llm_result.get(\"\
+          confidence\") or (0.85 if issues else 0.92)),\n        \"issues\": issues\n\
+          \    }\n\n    return {\n        \"formula_review_result\": result,\n   \
+          \     \"formula_review_result_text\": json.dumps(result, ensure_ascii=False,\
+          \ indent=2)\n    }"
+        code_language: python3
+        outputs:
+          formula_review_result:
+            children: null
+            type: object
+          formula_review_result_text:
+            children: null
+            type: string
+        retry_config:
+          max_retries: 1
+          retry_enabled: true
+          retry_interval: 1000
+        selected: false
+        title: llm_result
+        type: code
+        variables:
+        - value_selector:
+          - '1781001924611'
+          - structured_output
+          value_type: object
+          variable: llm_result
+      height: 80
+      id: '1781003431096'
+      position:
+        x: 1026
+        y: 159.50000000000003
+      positionAbsolute:
+        x: 1026
+        y: 159.50000000000003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        answer: '{{#1781003431096.formula_review_result_text#}}
+
+          {{#1781000786216.formula_review_result#}}'
+        selected: false
+        title: 直接回复
+        type: answer
+        variables: []
+      height: 120
+      id: '1781003948047'
+      position:
+        x: 1368
+        y: 159.50000000000003
+      positionAbsolute:
+        x: 1368
+        y: 159.50000000000003
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 241
+    - data:
+        author: Dify
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":2,"mode":"normal","style":"","text":"为什么加这个节点？","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":2,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"第一，减少
+          LLM 的输入混乱","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"Dify
+          从 API 接收到的字段可能都是字符串。LLM 看这种原始字符串可以理解，但不够稳定。","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"经过
+          Code 节点整理后，可以变成更清晰的摘要：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"第二，先做格式清洗，降低模型幻觉","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"如果没有清洗，模型可能会把无效字符串当作真实公式。","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"第三，后续方便加规则","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"比如你以后可以在这里先用代码提取：","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"已存在公式编号集合","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":1},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"正文引用编号集合","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":2},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"缺失编号","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":3},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"重复编号","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"listitem","version":1,"value":4}],"direction":null,"format":"","indent":0,"type":"list","version":1,"listType":"bullet","start":1,"tag":"ul"},{"children":[{"detail":0,"format":0,"mode":"normal","style":"","text":"然后再交给
+          LLM 做解释。","type":"text","version":1}],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""},{"children":[],"direction":null,"format":"start","indent":0,"type":"paragraph","version":1,"textFormat":0,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1781009934185'
+      position:
+        x: 340.83941300584155
+        y: -314.98116810436704
+      positionAbsolute:
+        x: 340.83941300584155
+        y: -314.98116810436704
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    - data:
+        author: Dify
+        desc: ''
+        height: 88
+        selected: false
+        showAuthor: true
+        text: '{"root":{"children":[{"children":[{"detail":0,"format":2,"mode":"normal","style":"","text":"开始节点负责接收数据，Normalize
+          节点负责清洗输入，LLM 节点负责判断风险，LLM_RESULT 节点负责标准化输出，直接回复节点负责把稳定 JSON 返回给后端。","type":"text","version":1}],"direction":null,"format":"","indent":0,"type":"paragraph","version":1,"textFormat":2,"textStyle":""}],"direction":null,"format":"","indent":0,"type":"root","version":1}}'
+        theme: blue
+        title: ''
+        type: ''
+        width: 240
+      height: 88
+      id: '1781010158593'
+      position:
+        x: -298.7929780615465
+        y: 62.43225695672211
+      positionAbsolute:
+        x: -298.7929780615465
+        y: 62.43225695672211
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom-note
+      width: 240
+    viewport:
+      x: 123.25969823560229
+      y: -514.2283522990932
+      zoom: 1.3195079107728946
+  rag_pipeline_variables: []

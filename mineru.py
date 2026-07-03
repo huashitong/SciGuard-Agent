@@ -1,0 +1,9 @@
+import json
+import os
+import requests
+import sys
+import time
+
+JOB_URL = "https://paddleocr.aistudio-app.com/api/v2/ocr/jobs"
+TOKEN = "eyJ0eXBlIjoiSldUIiwiYWxnIjoiSFM1MTIifQ.eyJqdGkiOiIzMjYwMDMwMyIsInJvbCI6IlJPTEVfUkVHSVNURVIiLCJpc3MiOiJPcGVuWExhYiIsImlhdCI6MTc4MDk5MjU5MCwiY2xpZW50SWQiOiJsa3pkeDU3bnZ5MjJqa3BxOXgydyIsInBob25lIjoiIiwib3BlbklkIjpudWxsLCJ1dWlkIjoiNjZmZWE3MGYtNjcyYi00ZTBjLTg1MTUtODc2MmE3NzA4NWJmIiwiZW1haWwiOiIiLCJleHAiOjE3ODg3Njg1OTB9.0eFh_2sxAVU8t-T9Pb2w5Xbe3h2HkcbuhKajf06WIkSW3idvfX1jw2mDLTCM9OlsuBapCaf_5-I8ZC9tk2gvQQ"
+MODEL = "mineru"

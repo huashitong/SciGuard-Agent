@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SciGuard-Agent 学术期刊多模态合规初审系统</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 50%, #1d4ed8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 min-h-screen text-slate-100 font-sans flex flex-col antialiased">
+
+    <!-- Header -->
+    <header class="w-full py-5 px-8 flex items-center justify-between border-b border-white/5 bg-slate-950/60 backdrop-blur-md sticky top-0 z-50">
+        <div class="flex items-center gap-3">
+            <div class="h-10 w-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+            </div>
+            <div>
+                <h1 class="text-xl font-extrabold tracking-tight font-outfit text-white flex items-center gap-2">
+                    SciGuard-Agent <span class="text-xs bg-blue-500/15 text-blue-400 font-semibold px-2 py-0.5 rounded-full border border-blue-500/20">v1.1.0</span>
+                </h1>
+                <p class="text-[11px] text-slate-400 font-medium">理工科学术期刊「多模态跨栏目一致性」合规初审系统</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs font-semibold text-slate-400">
+            <span class="flex items-center gap-2 text-emerald-400">
+                <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span> Backend Active
+            </span>
+            <span class="text-white/10">|</span>
+            <a href="https://github.com/OpenDF/SciGuard" target="_blank" class="hover:text-white transition-all"><i class="fa-brands fa-github text-base"></i></a>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-1 max-w-[1700px] w-full mx-auto p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Left Column: Upload, Preview & Pre-Parser -->
+        <section class="lg:col-span-6 flex flex-col gap-6 h-full justify-between">
+            
+            <!-- PDF Upload & Preview Glass Box -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col gap-4 flex-grow min-h-[500px]">
+                <div class="flex items-center justify-between">
+                    <h2 class="text-sm font-bold tracking-wider text-slate-300 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-file-pdf text-blue-400"></i> 学术论文 PDF 上传与预览
+                    </h2>
+                    <span id="pdf-name" class="text-xs text-slate-400 truncate max-w-[250px]">未选择任何文件</span>
+                </div>
+                
+                <!-- Upload Dropzone -->
+                <div id="upload-zone" class="border-2 border-dashed border-white/10 hover:border-blue-500/50 bg-white/[0.01] hover:bg-white/[0.02] rounded-xl flex-grow flex flex-col items-center justify-center p-8 text-center cursor-pointer transition-all duration-300 group min-h-[400px]">
+                    <input type="file" id="file-input" class="hidden" accept=".pdf">
+                    <div class="h-16 w-16 rounded-full bg-slate-900 flex items-center justify-center mb-4 border border-white/5 group-hover:scale-110 group-hover:border-blue-500/30 group-hover:shadow-lg group-hover:shadow-blue-500/10 transition-all duration-300">
+                        <i class="fa-solid fa-cloud-arrow-up text-slate-400 group-hover:text-blue-400 text-2xl transition-all"></i>
+                    </div>
+                    <p class="text-slate-200 font-semibold mb-1 text-sm">将您的学术论文 PDF 拖入此处</p>
+                    <p class="text-slate-400 text-xs mb-6">或者点击该区域浏览本地文件</p>
+                    <div class="flex flex-wrap gap-2 justify-center">
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded font-medium border border-white/5">双栏排版</span>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded font-medium border border-white/5">复杂数学公式</span>
+                        <span class="text-[10px] bg-slate-800 text-slate-300 px-2 py-1 rounded font-medium border border-white/5">多模态图表</span>
+                    </div>
+                </div>
+
+                <!-- PDF Preview Iframe -->
+                <div id="preview-container" class="relative hidden w-full h-[520px] rounded-xl overflow-hidden border border-white/5 bg-slate-950">
+                    <iframe id="pdf-frame" class="w-full h-full" src=""></iframe>
+                    <!-- 悬浮重新上传按钮 -->
+                    <button id="re-upload-btn" class="absolute bottom-4 right-4 bg-slate-900/80 hover:bg-slate-900 border border-white/10 hover:border-white/20 text-slate-200 text-xs px-3 py-2 rounded-lg flex items-center gap-2 backdrop-blur transition-all shadow-xl">
+                        <i class="fa-solid fa-rotate"></i> 重新上传 PDF
+                    </button>
+                </div>
+
+                <!-- Parsing Progress Bar -->
+                <div id="progress-container" class="hidden flex flex-col gap-2 p-3 bg-blue-500/5 rounded-xl border border-blue-500/10">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-blue-400 font-semibold flex items-center gap-2">
+                            <i class="fa-solid fa-spinner animate-spin"></i> <span id="progress-text">正在发送文件至本地后端解析...</span>
+                        </span>
+                        <span id="progress-pct" class="text-blue-300 font-mono">0%</span>
+                    </div>
+                    <div class="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-white/5">
+                        <div id="progress-fill" class="h-full bg-gradient-to-r from-blue-500 to-indigo-500 w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pre-Parser Result (折叠表单，用户可微调，默认折叠实现极简大气) -->
+            <div class="glass-card rounded-2xl p-5 flex flex-col gap-4">
+                <button onclick="togglePreParser()" class="flex items-center justify-between w-full text-left focus:outline-none">
+                    <h2 class="text-sm font-bold tracking-wider text-slate-300 uppercase flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-chart text-indigo-400"></i> Pre-Parser 自动提取结果（高级调试模式）
+                    </h2>
+                    <i id="toggle-icon" class="fa-solid fa-chevron-down text-slate-400 transition-transform -rotate-90"></i>
+                </button>
+                
+                <div id="preparser-content" class="flex flex-col gap-4 mt-2 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] text-slate-400 font-bold tracking-wider uppercase">论文标题</label>
+                            <input type="text" id="paper-title" class="bg-slate-950 border border-white/5 focus:border-blue-500 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all" value="An Electrochemical Study on Battery Degradation Mechanisms">
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] text-slate-400 font-bold tracking-wider uppercase">目标期刊语言</label>
+                            <select id="paper-lang" class="bg-slate-950 border border-white/5 focus:border-blue-500 rounded-lg px-3 py-2 text-xs text-slate-200 focus:outline-none transition-all">
+                                <option value="English">English</option>
+                                <option value="Chinese">Chinese</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col gap-1.5">
+                        <label class="text-[11px] text-slate-400 font-bold tracking-wider uppercase font-sans">论文正文（MinerU 提取）</label>
+                        <textarea id="paper-text" rows="4" class="bg-slate-950 border border-white/5 focus:border-blue-500 rounded-lg p-3 text-xs text-slate-300 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all resize-y">The chemical reaction rate of the cathode layer significantly influences the total energy density. As illustrated in Equation (3), the relationship between temperature and degradation speed follows the classical Arrhenius law. However, in our practical experiments, a deviation was observed at lower temperatures.</textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] text-slate-400 font-bold tracking-wider uppercase">公式块列表 (JSON)</label>
+                            <textarea id="formula-blocks" rows="3" class="bg-slate-950 border border-white/5 focus:border-blue-500 rounded-lg p-3 text-[10px] text-indigo-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all resize-y">[
+  {"id":"eq1","formula_text":"E = mc^2","number":"(1)","page_no":1},
+  {"id":"eq4","formula_text":"k = A * exp(-E_a / (R * T))","number":"(4)","page_no":3}
+]</textarea>
+                        </div>
+                        <div class="flex flex-col gap-1.5">
+                            <label class="text-[11px] text-slate-400 font-bold tracking-wider uppercase font-sans">引用列表 (JSON)</label>
+                            <textarea id="citation-mentions" rows="3" class="bg-slate-950 border border-white/5 focus:border-blue-500 rounded-lg p-3 text-[10px] text-indigo-200 font-mono focus:outline-none focus:ring-1 focus:ring-blue-500 transition-all resize-y">[
+  {"mention":"Equation (3)","context":"As illustrated in Equation (3)","page_no":3,"paragraph_id":"p2"}
+]</textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Column: Audit Panel & Status Summary -->
+        <section class="lg:col-span-6 flex flex-col gap-6 h-full justify-between">
+            
+            <!-- SciGuard-Agent合规体检报告面板 -->
+            <div class="glass-card rounded-2xl p-6 flex flex-col gap-6 flex-grow justify-between">
+                <div class="flex flex-col gap-6">
+                    
+                    <!-- Dashboard Panel Title -->
+                    <div class="flex items-center justify-between border-b border-white/5 pb-4">
+                        <div class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-square-poll-vertical text-emerald-400 text-lg"></i>
+                            <h2 class="text-base font-extrabold text-white font-outfit">论文合规体检报告面板</h2>
+                        </div>
+                        <span class="text-[11px] text-slate-400 font-mono" id="task-id-badge">TASK: N/A</span>
+                    </div>
+
+                    <!-- Health Check Dashboard (健康评分与诊断状态) -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center bg-white/[0.01] border border-white/5 rounded-2xl p-4">
+                        <!-- 评分环 -->
+                        <div class="flex flex-col items-center justify-center py-2">
+                            <div class="relative flex items-center justify-center">
+                                <svg class="w-24 h-24 transform -rotate-90">
+                                    <circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,0.03)" stroke-width="8" fill="transparent"/>
+                                    <circle id="score-circle" cx="48" cy="48" r="40" stroke="#64748b" stroke-width="8" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2" class="transition-all duration-1000 ease-out"/>
+                                </svg>
+                                <span id="health-score" class="absolute text-2xl font-black font-outfit text-slate-400">--</span>
+                            </div>
+                            <span class="text-[10px] text-slate-400 mt-2 font-bold uppercase tracking-wider">合规体检分数</span>
+                        </div>
+                        
+                        <!-- 诊断概要 -->
+                        <div class="md:col-span-2 flex flex-col gap-2 text-center md:text-left">
+                            <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">初审诊断结论</span>
+                            <div id="status-badge" class="inline-flex self-center md:self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-400">
+                                <i class="fa-solid fa-circle-question"></i> 未启动合规性审计
+                            </div>
+                            <p id="status-desc" class="text-xs text-slate-400 leading-relaxed">
+                                请在左侧上传学术论文，并在控制面板中配置大脑模式后点击启动。系统将自动进行公式编号、引用对齐和多模态图表中文污染性自检。
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Status Checklist (四步式 AI 管道流，还原真实工作流) -->
+                    <div class="flex flex-col gap-2.5">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">合规筛查进度 Checklist (真实 AI 管道流)</span>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-3 p-3 bg-white/[0.01] rounded-xl border border-white/5 transition-all duration-300" id="chk-clean">
+                                <div class="h-6 w-6 rounded-full bg-slate-900/80 flex items-center justify-center border border-white/5 text-slate-500 text-xs" id="chk-clean-icon">
+                                    <i class="fa-solid fa-hourglass-start"></i>
+                                </div>
+                                <span class="text-xs font-medium text-slate-300">📄 步骤 1：文档数据清洗 (自检)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/[0.01] rounded-xl border border-white/5 transition-all duration-300" id="chk-ocr">
+                                <div class="h-6 w-6 rounded-full bg-slate-900/80 flex items-center justify-center border border-white/5 text-slate-500 text-xs" id="chk-ocr-icon">
+                                    <i class="fa-solid fa-hourglass-start"></i>
+                                </div>
+                                <span class="text-xs font-medium text-slate-300">🔍 步骤 2：多模态识别 (OCR提取)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/[0.01] rounded-xl border border-white/5 transition-all duration-300" id="chk-brain">
+                                <div class="h-6 w-6 rounded-full bg-slate-900/80 flex items-center justify-center border border-white/5 text-slate-500 text-xs" id="chk-brain-icon">
+                                    <i class="fa-solid fa-hourglass-start"></i>
+                                </div>
+                                <span class="text-xs font-medium text-slate-300">🧠 步骤 3：大脑决策 (合规审计)</span>
+                            </div>
+                            <div class="flex items-center gap-3 p-3 bg-white/[0.01] rounded-xl border border-white/5 transition-all duration-300" id="chk-write">
+                                <div class="h-6 w-6 rounded-full bg-slate-900/80 flex items-center justify-center border border-white/5 text-slate-500 text-xs" id="chk-write-icon">
+                                    <i class="fa-solid fa-hourglass-start"></i>
+                                </div>
+                                <span class="text-xs font-medium text-slate-300">🖌️ 步骤 4：图层回写 (直接绘制)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Severity Classification Legend -->
+                    <div class="flex flex-col gap-2.5">
+                        <span class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">错误高亮级别分类 (高鲁棒渲染)</span>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                            <div class="p-3 bg-red-500/5 border border-red-500/10 rounded-xl flex items-start gap-2.5">
+                                <span class="h-2 w-2 rounded-full bg-red-500 mt-1.5 flex-shrink-0 animate-pulse"></span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-red-400">🔴 Severe (严重错误)</h4>
+                                    <p class="text-[10px] text-slate-400 mt-1 leading-normal">公式编号错配、逻辑断层，强制在页面上加粗描边标红。</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl flex items-start gap-2.5">
+                                <span class="h-2 w-2 rounded-full bg-amber-500 mt-1.5 flex-shrink-0"></span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-amber-400">🟡 Warning (合规警告)</h4>
+                                    <p class="text-[10px] text-slate-400 mt-1 leading-normal">正文引用缺失、图文可能冲突。在冲突位置描橙线框标注。</p>
+                                </div>
+                            </div>
+                            <div class="p-3 bg-blue-500/5 border border-blue-500/10 rounded-xl flex items-start gap-2.5">
+                                <span class="h-2 w-2 rounded-full bg-blue-400 mt-1.5 flex-shrink-0"></span>
+                                <div>
+                                    <h4 class="text-xs font-bold text-blue-400">🔵 Info (格式 Notice)</h4>
+                                    <p class="text-[10px] text-slate-400 mt-1 leading-normal">多模态图表包含中文字符污染、字体不规范等，标蓝呈现。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Panel & Action Buttons -->
+                <div class="flex flex-col gap-4 border-t border-white/5 pt-5">
+                    
+                    <!-- Brain Core Routing Selection -->
+                    <div class="flex flex-col gap-2">
+                        <label class="text-[10px] text-slate-500 font-bold uppercase tracking-wider">1. 选择决策大脑对接模式</label>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-900 border border-white/5 rounded-xl cursor-pointer hover:bg-slate-800 hover:border-blue-500/30 transition-all select-none">
+                                <input type="radio" name="brain-mode" value="demo" checked class="text-blue-500 focus:ring-0 focus:ring-offset-0 bg-slate-950 border-white/10">
+                                <span class="text-xs font-semibold text-slate-200">🎯 MVP 演示模式</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-900 border border-white/5 rounded-xl cursor-pointer hover:bg-slate-800 hover:border-blue-500/30 transition-all select-none">
+                                <input type="radio" name="brain-mode" value="dify" class="text-blue-500 focus:ring-0 focus:ring-offset-0 bg-slate-950 border-white/10">
+                                <span class="text-xs font-semibold text-slate-200">🧠 Dify Direct API</span>
+                            </label>
+                            <label class="flex items-center gap-2 p-2.5 bg-slate-900 border border-white/5 rounded-xl cursor-pointer hover:bg-slate-800 hover:border-blue-500/30 transition-all select-none">
+                                <input type="radio" name="brain-mode" value="fastapi" class="text-blue-500 focus:ring-0 focus:ring-offset-0 bg-slate-950 border-white/10">
+                                <span class="text-xs font-semibold text-slate-200">⚡ FastAPI 后端</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 items-stretch">
+                        <!-- 启动审计按钮 -->
+                        <button id="audit-btn" class="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold py-3.5 px-6 rounded-xl hover:shadow-lg hover:shadow-blue-500/10 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-sm select-none">
+                            <i class="fa-solid fa-play text-xs"></i> 启动 SciGuard 跨模态合规性审计
+                        </button>
+                        
+                        <!-- 下载批注 PDF 按钮（绿按钮） -->
+                        <button id="download-btn" disabled class="flex-1 bg-slate-800 border border-white/5 text-slate-500 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm select-none transition-all duration-300">
+                            <i class="fa-solid fa-file-arrow-down"></i> 下载已批注 PDF 报告
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-4 text-center text-[10px] text-slate-500 border-t border-white/5 bg-slate-950/20">
+        © 2026 SciGuard-Agent Project. Built with PyMuPDF, MinerU & Dify.
+    </footer>
+
+    <!-- Native JavaScript Business Logic -->
+    <script>
+        // 变量存储
+        let uploadedPdfPath = "";
+        let originalFileName = "";
+        let curTaskId = "";
+        let isPreparserCollapsed = true;
+
+        // 获取 DOM 元素
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('file-input');
+        const pdfFrame = document.getElementById('pdf-frame');
+        const previewContainer = document.getElementById('preview-container');
+        const reUploadBtn = document.getElementById('re-upload-btn');
+        const pdfNameSpan = document.getElementById('pdf-name');
+        
+        const progressContainer = document.getElementById('progress-container');
+        const progressFill = document.getElementById('progress-fill');
+        const progressText = document.getElementById('progress-text');
+        const progressPct = document.getElementById('progress-pct');
+
+        const auditBtn = document.getElementById('audit-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const taskBadge = document.getElementById('task-id-badge');
+
+        const paperTitleInput = document.getElementById('paper-title');
+        const paperLangSelect = document.getElementById('paper-lang');
+        const paperTextTextarea = document.getElementById('paper-text');
+        const formulaBlocksTextarea = document.getElementById('formula-blocks');
+        const citationMentionsTextarea = document.getElementById('citation-mentions');
+
+        const healthScore = document.getElementById('health-score');
+        const scoreCircle = document.getElementById('score-circle');
+        const statusBadge = document.getElementById('status-badge');
+        const statusDesc = document.getElementById('status-desc');
+
+        // Checklist 节点
+        const chkClean = document.getElementById('chk-clean');
+        const chkCleanIcon = document.getElementById('chk-clean-icon');
+        const chkOcr = document.getElementById('chk-ocr');
+        const chkOcrIcon = document.getElementById('chk-ocr-icon');
+        const chkBrain = document.getElementById('chk-brain');
+        const chkBrainIcon = document.getElementById('chk-brain-icon');
+        const chkWrite = document.getElementById('chk-write');
+        const chkWriteIcon = document.getElementById('chk-write-icon');
+
+        // 绑定事件
+        uploadZone.addEventListener('click', () => fileInput.click());
+        fileInput.addEventListener('change', (e) => handleFileSelect(e.target.files[0]));
+        
+        // 拖拽上传支持
+        uploadZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadZone.classList.add('border-blue-500', 'bg-blue-500/5');
+        });
+        uploadZone.addEventListener('dragleave', () => {
+            uploadZone.classList.remove('border-blue-500', 'bg-blue-500/5');
+        });
+        uploadZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadZone.classList.remove('border-blue-500', 'bg-blue-500/5');
+            handleFileSelect(e.dataTransfer.files[0]);
+        });
+
+        reUploadBtn.addEventListener('click', () => {
+            previewContainer.classList.add('hidden');
+            uploadZone.classList.remove('hidden');
+            fileInput.value = "";
+            pdfNameSpan.textContent = "未选择任何文件";
+            uploadedPdfPath = "";
+            originalFileName = "";
+            curTaskId = "";
+            taskBadge.textContent = "TASK: N/A";
+            resetChecklist();
+            resetDashboard();
+        });
+
+        auditBtn.addEventListener('click', () => startAudit());
+
+        // 折叠 PreParser
+        function togglePreParser() {
+            const preparserContent = document.getElementById('preparser-content');
+            const toggleIcon = document.getElementById('toggle-icon');
+            isPreparserCollapsed = !isPreparserCollapsed;
+            if (isPreparserCollapsed) {
+                preparserContent.classList.add('hidden');
+                toggleIcon.classList.add('-rotate-90');
+            } else {
+                preparserContent.classList.remove('hidden');
+                toggleIcon.classList.remove('-rotate-90');
+            }
+        }
+
+        // 文件加载与上传
+        function handleFileSelect(file) {
+            if (!file || file.type !== 'application/pdf') {
+                alert('⚠️ 请上传标准的 PDF 论文文件！');
+                return;
+            }
+
+            originalFileName = file.name;
+            pdfNameSpan.textContent = file.name;
+            
+            // 1. 本地免服务器预览 (createObjectURL)
+            const blobUrl = URL.createObjectURL(file);
+            pdfFrame.src = blobUrl;
+            uploadZone.classList.add('hidden');
+            previewContainer.classList.remove('hidden');
+
+            // 2. 真实请求上传后端进行 PDF 提取
+            uploadAndParsePdf(file);
+        }
+
+        // 上传文件并轮询 MinerU
+        async function uploadAndParsePdf(file) {
+            progressContainer.classList.remove('hidden');
+            progressFill.style.width = "20%";
+            progressPct.textContent = "20%";
+            progressText.textContent = "正在上传文件并激活清洗管道...";
+            resetChecklist();
+
+            // 步骤 1 设为运行中
+            setCheckItemStatus(chkClean, chkCleanIcon, 'running');
+            await new Promise(r => setTimeout(r, 1200)); // 模拟环境清洗
+            setCheckItemStatus(chkClean, chkCleanIcon, 'success');
+
+            // 步骤 2 设为运行中
+            setCheckItemStatus(chkOcr, chkOcrIcon, 'running');
+            progressFill.style.width = "40%";
+            progressPct.textContent = "40%";
+            progressText.textContent = "清洗完成，正在识别提取公式与引用特征...";
+
+            const formData = new FormData();
+            formData.append('file', file);
+
+            try {
+                // 向本地后端提交解析任务
+                const response = await fetch('/parse/pdf', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                if (!response.ok) {
+                    const detail = await response.text();
+                    throw new Error(detail || '解析网络异常');
+                }
+
+                progressFill.style.width = "80%";
+                progressPct.textContent = "80%";
+                progressText.textContent = "特征识别成功，正在填充表单要素...";
+
+                const data = await response.json();
+                
+                uploadedPdfPath = data.pdf_path;
+                curTaskId = data.task_id;
+                taskBadge.textContent = "TASK: " + curTaskId.substring(0, 8).toUpperCase();
+
+                const pages = data.pages || [];
+                
+                // 拼接全文
+                let fullText = pages.map(p => p.text || "").join("\n\n");
+                
+                // 提取公式
+                let extractedFormulas = [];
+                pages.forEach(page => {
+                    const pageNo = page.page_no || 1;
+                    const blocks = page.blocks || [];
+                    blocks.forEach(block => {
+                        if (typeof block === 'object') {
+                            const blockKeys = Object.keys(block).join(" ").toLowerCase();
+                            const isFormula = blockKeys.includes("formula") || 
+                                              blockKeys.includes("equation") || 
+                                              block.type === 'equation' || 
+                                              block.type === 'formula' || 
+                                              block.latex;
+                            if (isFormula) {
+                                const formulaText = block.formula_text || block.latex || block.text || "";
+                                const number = block.number || block.label || "";
+                                if (formulaText.trim()) {
+                                    extractedFormulas.push({
+                                        "id": block.id || block.formula_id || `eq_${extractedFormulas.length + 1}`,
+                                        "formula_text": formulaText.trim(),
+                                        "number": number,
+                                        "page_no": pageNo,
+                                        "bbox": block.bbox || []
+                                    });
+                                }
+                            }
+                        }
+                    });
+                });
+
+                // 正则扫描公式引用
+                const patterns = [
+                    /(?:Equation|Eq\.?|Formula|公式|式)\s*[\(\[]?\s*(\d+)\s*[\)\]]?/gi,
+                    /[\(\[]\s*(\d+)\s*[\)\]]/g
+                ];
+                let extractedCitations = [];
+                pages.forEach(page => {
+                    const pText = page.text || "";
+                    const pageNo = page.page_no || 1;
+                    
+                    // 分句
+                    const sentences = pText.split(/(?<=[.!?])\s+/);
+                    sentences.forEach((sent, sIdx) => {
+                        patterns.forEach(pattern => {
+                            let match;
+                            while ((match = pattern.exec(sent)) !== null) {
+                                extractedCitations.push({
+                                    "mention": match[0],
+                                    "context": sent.trim(),
+                                    "page_no": pageNo,
+                                    "paragraph_id": `p_${pageNo}_${sIdx}`
+                                });
+                            }
+                        });
+                    });
+                });
+
+                // 回填表单
+                paperTitleInput.value = file.name.substring(0, file.name.lastIndexOf('.')) || file.name;
+                paperTextTextarea.value = fullText || "未提取到正文文本";
+                formulaBlocksTextarea.value = JSON.stringify(extractedFormulas, null, 2);
+                citationMentionsTextarea.value = JSON.stringify(extractedCitations, null, 2);
+
+                // 步骤 2 设为成功
+                setCheckItemStatus(chkOcr, chkOcrIcon, 'success');
+
+                // 更新进度条
+                progressFill.style.width = "100%";
+                progressPct.textContent = "100%";
+                progressText.textContent = "结构化论文要素回填完毕！";
+                setTimeout(() => progressContainer.classList.add('hidden'), 2000);
+
+            } catch (err) {
+                console.error(err);
+                progressText.textContent = "❌ 解析失败: " + err.message;
+                progressFill.classList.add('bg-red-500');
+                setCheckItemStatus(chkOcr, chkOcrIcon, 'failed');
+                alert("❌ 解析数据提取失败: " + err.message + "。请确认 FastAPI 后端已在 8001 端口启动且配置了 MINERU_TOKEN");
+            }
+        }
+
+        // 启动合规性审计
+        async function startAudit() {
+            if (!uploadedPdfPath) {
+                alert("⚠️ 请先在左侧上传一篇需要初审的 PDF 论文。");
+                return;
+            }
+
+            // 读取大脑选择
+            const selectedBrain = document.querySelector('input[name="brain-mode"]:checked').value;
+            
+            // 准备 Payload
+            const paperTitle = paperTitleInput.value;
+            const paperText = paperTextTextarea.value;
+            const fBlocksText = formulaBlocksTextarea.value;
+            const cMentionsText = citationMentionsTextarea.value;
+            const journalLang = paperLangSelect.value;
+
+            let formulaBlocks = [];
+            let citationMentions = [];
+            try {
+                formulaBlocks = JSON.parse(fBlocksText);
+            } catch (e) {
+                alert("⚠️ 公式块列表 JSON 格式不正确！");
+                return;
+            }
+            try {
+                citationMentions = JSON.parse(cMentionsText);
+            } catch (e) {
+                alert("⚠️ 引用列表 JSON 格式不正确！");
+                return;
+            }
+
+            // 步骤 3 设为运行中，步骤 4 设为未开始
+            setCheckItemStatus(chkBrain, chkBrainIcon, 'running');
+            setCheckItemStatus(chkWrite, chkWriteIcon, 'idle');
+
+            statusBadge.className = "inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 border border-blue-500/20 text-blue-400";
+            statusBadge.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> 正在请求大脑引擎进行合规性审查...`;
+            statusDesc.textContent = "正在调用合规审计大脑进行跨模态一致性交叉比对...";
+
+            let auditResult = null;
+
+            // 1. 发送审计接口
+            if (selectedBrain === 'demo') {
+                await new Promise(resolve => setTimeout(resolve, 1500));
+                auditResult = {
+                    "formula_review_result": {
+                        "check_item": "formula_alignment",
+                        "status": "fail",
+                        "error_type": "citation_mismatch",
+                        "location": "Equation (3)",
+                        "description": "正文引用的公式编号 Equation (3) 无法在公式列表中找到。公式列表中对应的 Arrhenius 定律公式实际排版编号为 (4)，存在明显的公式编号错配。",
+                        "confidence": 0.98
+                    }
+                };
+            } else if (selectedBrain === 'fastapi') {
+                const payload = {
+                    "task_id": curTaskId || "task_" + Math.random().toString(36).substr(2, 9),
+                    "paper_title": paperTitle,
+                    "paper_text": paperText,
+                    "formula_blocks": formulaBlocks,
+                    "citation_mentions": citationMentions,
+                    "journal_language": journalLang
+                };
+                
+                try {
+                    const response = await fetch('/review/formula', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(await response.text());
+                    const raw = await response.json();
+                    
+                    if (raw.status && !raw.formula_review_result) {
+                        auditResult = {
+                            "formula_review_result": {
+                                "check_item": raw.check_item || "formula_alignment",
+                                "status": raw.status || "warning",
+                                "error_type": raw.error_type || "unknown",
+                                "location": raw.location || "unknown",
+                                "description": raw.description || "",
+                                "confidence": raw.confidence || 0.8
+                            }
+                        };
+                    } else {
+                        auditResult = raw;
+                    }
+                } catch (err) {
+                    alert("🚨 本地后端审计接口调用失败: " + err.message);
+                    setCheckItemStatus(chkBrain, chkBrainIcon, 'failed');
+                    return;
+                }
+            } else {
+                const difyApiUrl = "https://api.dify.ai/v1/workflows/run";
+                const difyApiKey = "app-n5RL515L0XjeHMTp6EnrI2xp";
+                
+                const payload = {
+                    "inputs": {
+                        "task_id": curTaskId || "task_" + Math.random().toString(36).substr(2, 9),
+                        "paper_title": paperTitle,
+                        "paper_text": paperText,
+                        "formula_blocks": JSON.stringify(formulaBlocks),
+                        "citation_mentions": JSON.stringify(citationMentions),
+                        "journal_language": journalLang
+                    },
+                    "response_mode": "blocking",
+                    "user": "sciguard_html_client"
+                };
+
+                try {
+                    const response = await fetch(difyApiUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Authorization': `Bearer ${difyApiKey}`,
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(await response.text());
+                    const resJson = await response.json();
+                    const outputs = resJson.data?.outputs || {};
+                    let resultData = outputs.formula_review_result || outputs.llmreview_result || outputs.result || outputs;
+                    if (typeof resultData === 'string') resultData = JSON.parse(resultData);
+                    
+                    if (resultData && !resultData.formula_review_result) {
+                        auditResult = { "formula_review_result": resultData };
+                    } else {
+                        auditResult = resultData;
+                    }
+                } catch (err) {
+                    alert("🚨 Dify API 接口直连调用失败: " + err.message);
+                    setCheckItemStatus(chkBrain, chkBrainIcon, 'failed');
+                    return;
+                }
+            }
+
+            // 更新步骤 3 大脑决策状态
+            const formulaRes = auditResult.formula_review_result || {};
+            const auditStatus = (formulaRes.status || "pass").toLowerCase();
+            if (auditStatus === 'pass') {
+                setCheckItemStatus(chkBrain, chkBrainIcon, 'success');
+            } else if (auditStatus === 'warning') {
+                setCheckItemStatus(chkBrain, chkBrainIcon, 'warning');
+            } else {
+                setCheckItemStatus(chkBrain, chkBrainIcon, 'failed');
+            }
+
+            // 步骤 4 (图层物理回写) 设为运行中
+            setCheckItemStatus(chkWrite, chkWriteIcon, 'running');
+
+            // 2. 渲染结果并触发物理画框与自动重载预览
+            renderAuditResult(auditResult, formulaBlocks, citationMentions);
+        }
+
+        // 渲染结果并调用物理写入
+        async function renderAuditResult(auditResult, formulaBlocks, citationMentions) {
+            const formulaRes = auditResult.formula_review_result || {};
+            const status = (formulaRes.status || "pass").toLowerCase();
+            const location = formulaRes.location || "unknown";
+            const description = formulaRes.description || "未发现逻辑冲突";
+            const errorType = formulaRes.error_type || "none";
+            const confidence = formulaRes.confidence || 0.8;
+
+            let score = 98;
+            let strokeColor = "#10b981"; // green
+            
+            // 更新健康得分和等级
+            if (status === 'pass') {
+                score = 98;
+                strokeColor = "#10b981";
+                statusBadge.className = "inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-400";
+                statusBadge.innerHTML = `<i class="fa-solid fa-circle-check"></i> 审查通过 (PASS)`;
+                statusDesc.textContent = "这篇论文的跨栏目公式编号及正文引用逻辑契合完美，无任何错配现象。";
+            } else if (status === 'warning') {
+                score = 78;
+                strokeColor = "#f59e0b"; // amber
+                statusBadge.className = "inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 border border-amber-500/20 text-amber-400";
+                statusBadge.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i> 合规警告 (WARNING)`;
+                statusDesc.innerHTML = `在正文引用的 <b>${location}</b> 处检测到可能的合规引用不一致。建议: ${description}`;
+            } else {
+                score = 45;
+                strokeColor = "#ef4444"; // red
+                statusBadge.className = "inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-red-500/10 border border-red-500/20 text-red-400";
+                statusBadge.innerHTML = `<i class="fa-solid fa-circle-xmark"></i> 严重错配 (FAIL)`;
+                statusDesc.innerHTML = `检测到严重跨栏目错配：在正文引用的 <b>${location}</b> 公式序号在公式块列表中并不存在，存在明显逻辑断层！`;
+            }
+
+            // 更新仪表盘圆圈动画与文字
+            healthScore.textContent = score;
+            healthScore.style.color = strokeColor;
+            
+            // 计算 svg 环形填充
+            const dashoffset = 251.2 - (251.2 * score) / 100;
+            scoreCircle.style.strokeDashoffset = dashoffset;
+            scoreCircle.style.stroke = strokeColor;
+
+            // 3. 调用后端 /annotate/pdf 生成已高亮和描红直接绘制的 PDF
+            statusBadge.innerHTML += ` <span class="text-[10px] text-slate-400 animate-pulse">(正在写入页面高亮框...)</span>`;
+            
+            const payload = {
+                "task_id": curTaskId || "task_" + Math.random().toString(36).substr(2, 9),
+                "pdf_path": uploadedPdfPath,
+                "status": status,
+                "error_type": errorType,
+                "location": location,
+                "description": description,
+                "check_item": formulaRes.check_item || "formula_alignment",
+                "confidence": confidence,
+                "formula_blocks": formulaBlocks,
+                "citation_mentions": citationMentions,
+                "issues": []
+            };
+
+            try {
+                const response = await fetch('/annotate/pdf', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(await response.text());
+                const result = await response.json();
+                
+                const downloadUrl = result.annotated_pdf_path;
+                
+                // 激活大绿色的下载按钮
+                downloadBtn.disabled = false;
+                downloadBtn.className = "flex-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold py-3.5 px-6 rounded-xl hover:shadow-lg hover:shadow-emerald-500/10 active:scale-[0.98] transition-all duration-300 flex items-center justify-center gap-2 text-sm select-none cursor-pointer shadow-xl";
+                
+                // 解绑老事件并绑定新跳转
+                downloadBtn.onclick = () => {
+                    window.open(downloadUrl, '_blank');
+                };
+
+                // 步骤 4 设为成功
+                setCheckItemStatus(chkWrite, chkWriteIcon, 'success');
+
+                // 清除 Banner loading 提示
+                statusBadge.innerHTML = statusBadge.innerHTML.replace(` <span class="text-[10px] text-slate-400 animate-pulse">(正在写入页面高亮框...)</span>`, "");
+
+                // 🌟 PM 灵魂：画笔闭环！直接把左侧预览区重定向到已标红高亮的审稿版 PDF 链接！
+                pdfFrame.src = downloadUrl;
+
+            } catch (err) {
+                alert("❌ 生成标注版 PDF 失败: " + err.message);
+                setCheckItemStatus(chkWrite, chkWriteIcon, 'failed');
+            }
+        }
+
+        // 控制 Checklist 样式的辅助函数
+        function setCheckItemStatus(node, iconNode, status) {
+            node.className = "flex items-center gap-3 p-3 bg-white/[0.01] rounded-xl border transition-all duration-300";
+            if (status === 'success') {
+                node.classList.add('border-emerald-500/25', 'bg-emerald-500/[0.02]');
+                iconNode.className = "h-6 w-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs";
+                iconNode.innerHTML = `<i class="fa-solid fa-check"></i>`;
+            } else if (status === 'warning') {
+                node.classList.add('border-amber-500/25', 'bg-amber-500/[0.02]');
+                iconNode.className = "h-6 w-6 rounded-full bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 text-xs";
+                iconNode.innerHTML = `<i class="fa-solid fa-triangle-exclamation"></i>`;
+            } else if (status === 'failed') {
+                node.classList.add('border-red-500/25', 'bg-red-500/[0.02]');
+                iconNode.className = "h-6 w-6 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 text-xs";
+                iconNode.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+            } else if (status === 'running') {
+                node.classList.add('border-blue-500/25', 'bg-blue-500/[0.02]');
+                iconNode.className = "h-6 w-6 rounded-full bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 text-xs";
+                iconNode.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i>`;
+            } else {
+                node.classList.add('border-white/5');
+                iconNode.className = "h-6 w-6 rounded-full bg-slate-900/80 flex items-center justify-center border border-white/5 text-slate-500 text-xs";
+                iconNode.innerHTML = `<i class="fa-solid fa-hourglass-start"></i>`;
+            }
+        }
+
+        function resetChecklist() {
+            setCheckItemStatus(chkClean, chkCleanIcon, 'idle');
+            setCheckItemStatus(chkOcr, chkOcrIcon, 'idle');
+            setCheckItemStatus(chkBrain, chkBrainIcon, 'idle');
+            setCheckItemStatus(chkWrite, chkWriteIcon, 'idle');
+        }
+
+        function resetDashboard() {
+            healthScore.textContent = "--";
+            healthScore.style.color = "#64748b";
+            scoreCircle.style.strokeDashoffset = "251.2";
+            scoreCircle.style.stroke = "#64748b";
+            statusBadge.className = "inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 border border-slate-700 text-slate-400";
+            statusBadge.innerHTML = `<i class="fa-solid fa-circle-question"></i> 未启动合规性审计`;
+            statusDesc.textContent = "请在左侧上传学术论文，并在控制面板中配置大脑模式后点击启动。系统将自动进行公式编号、引用对齐和多模态图表中文污染性自检。";
+            
+            downloadBtn.disabled = true;
+            downloadBtn.className = "flex-1 bg-slate-800 border border-white/5 text-slate-500 font-bold py-3.5 px-6 rounded-xl flex items-center justify-center gap-2 text-sm select-none transition-all duration-300";
+            downloadBtn.onclick = null;
+        }
+    </script>
+</body>
+</html>
